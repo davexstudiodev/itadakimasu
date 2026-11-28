@@ -24,3 +24,6 @@ coverage/
 data/*.json
 data/*.tmp
 !data/.gitkeep
+
+.vercel
+.env*
