@@ -20,8 +20,9 @@ export function TextoFormateado({
   let indice = 0;
   let coincidencia: RegExpExecArray | null;
 
-  MARCADOR.lastIndex = 0;
-  while ((coincidencia = MARCADOR.exec(texto))) {
+  // Copia local: la global de módulo no debe mutar dentro del componente.
+  const marcador = new RegExp(MARCADOR.source, MARCADOR.flags);
+  while ((coincidencia = marcador.exec(texto))) {
     if (coincidencia.index > inicio) {
       partes.push(texto.slice(inicio, coincidencia.index));
     }

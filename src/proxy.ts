@@ -45,7 +45,7 @@ export async function proxy(request: NextRequest) {
     }
   }
 
-  let respuesta = NextResponse.next({ request: { headers: requestHeaders } });
+  const respuesta = NextResponse.next({ request: { headers: requestHeaders } });
   cookiesPendientes.forEach(({ name, value, options }) =>
     respuesta.cookies.set(name, value, options)
   );
