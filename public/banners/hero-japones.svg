@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 560" width="1400" height="560" role="img"
+     aria-label="ITADAKIMASU — 味を楽しもう — Sabores de Asia en tu puerto">
+
+  <defs>
+    <!-- Papel washi cálido -->
+    <linearGradient id="washi" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0"    stop-color="#FDF9F3"/>
+      <stop offset="0.55" stop-color="#FBF2E7"/>
+      <stop offset="1"    stop-color="#F5E7D7"/>
+    </linearGradient>
+
+    <!-- Sol naciente (hinomaru) -->
+    <linearGradient id="sol" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0"   stop-color="#E2634C"/>
+      <stop offset="0.5" stop-color="#D94B38"/>
+      <stop offset="1"   stop-color="#A93226"/>
+    </linearGradient>
+
+    <!-- Oro para filetes -->
+    <linearGradient id="oro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0"   stop-color="#A8822B"/>
+      <stop offset="0.5" stop-color="#E4C77E"/>
+      <stop offset="1"   stop-color="#A8822B"/>
+    </linearGradient>
+
+    <!-- Halo suave tras el sol -->
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0"   stop-color="#E8A9A0" stop-opacity="0.45"/>
+      <stop offset="1"   stop-color="#E8A9A0" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Seigaiha: escala de olas, 3 anillos concéntricos -->
+    <g id="escala" fill="none" stroke="#D94B38" stroke-opacity="0.42" stroke-width="1.5">
+      <path d="M-40,0 A40,40 0 0 1 40,0"/>
+      <path d="M-27,0 A27,27 0 0 1 27,0"/>
+      <path d="M-14,0 A14,14 0 0 1 14,0"/>
+    </g>
+
+    <pattern id="seigaiha" x="0" y="400" width="80" height="80" patternUnits="userSpaceOnUse">
+      <use href="#escala" x="0"  y="80"/>
+      <use href="#escala" x="80" y="80"/>
+      <use href="#escala" x="40" y="40"/>
+    </pattern>
+
+    <!-- La banda de olas se desvanece hacia arriba (blanco = visible en máscara) -->
+    <linearGradient id="fadeOlas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"    stop-color="#000" stop-opacity="0"/>
+      <stop offset="0.5"  stop-color="#888" stop-opacity="1"/>
+      <stop offset="1"    stop-color="#FFF" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="mascaraOlas">
+      <rect x="0" y="400" width="1400" height="160" fill="url(#fadeOlas)"/>
+    </mask>
+
+    <!-- Pétalo de sakura con la muesca característica -->
+    <path id="petalo"
+          d="M0,0 C-7,-9 -7.5,-24 -3.5,-29.5 C-1.7,-31.6 -1,-30 0,-27.5 C1,-30 1.7,-31.6 3.5,-29.5 C7.5,-24 7,-9 0,0 Z"/>
+
+    <!-- Flor de sakura completa (5 pétalos) -->
+    <g id="sakura">
+      <g fill="#F3C9C2" stroke="#DFA79E" stroke-width="0.8">
+        <use href="#petalo"/>
+        <use href="#petalo" transform="rotate(72)"/>
+        <use href="#petalo" transform="rotate(144)"/>
+        <use href="#petalo" transform="rotate(216)"/>
+        <use href="#petalo" transform="rotate(288)"/>
+      </g>
+      <circle r="4.5" fill="#D94B38" fill-opacity="0.75"/>
+      <g stroke="#C9976F" stroke-width="1" stroke-linecap="round">
+        <path d="M0,0 L0,-9"/><path d="M0,0 L8,-3"/><path d="M0,0 L-8,-3"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- ===== Fondo ===== -->
+  <rect width="1400" height="560" fill="url(#washi)"/>
+
+  <!-- Grano sutil del papel: manchas muy suaves, solo en los extremos -->
+  <g fill="#E9D8C3" opacity="0.45">
+    <circle cx="180" cy="70"  r="150"/>
+    <circle cx="1330" cy="520" r="130"/>
+  </g>
+
+  <!-- ===== Banda de olas seigaiha ===== -->
+  <rect x="0" y="400" width="1400" height="160" fill="url(#seigaiha)" mask="url(#mascaraOlas)"/>
+
+  <!-- ===== Ensō: círculo de brocha incompleto ===== -->
+  <g transform="translate(1085,255)">
+    <circle r="238" fill="url(#halo)"/>
+    <!-- trazo de pincel abierto abajo-izquierda -->
+    <path d="M-178,168 A245,245 0 1 1 190,150"
+          fill="none" stroke="url(#oro)" stroke-width="7"
+          stroke-linecap="round" opacity="0.9"/>
+    <path d="M-178,168 A245,245 0 0 1 -232,-72"
+          fill="none" stroke="url(#oro)" stroke-width="7"
+          stroke-linecap="round" opacity="0.55"/>
+  </g>
+
+  <!-- ===== Hinomaru: sol naciente ===== -->
+  <circle cx="1085" cy="255" r="152" fill="url(#sol)"/>
+  <!-- anillo fino de oro -->
+  <circle cx="1085" cy="255" r="168" fill="none" stroke="url(#oro)" stroke-width="2" opacity="0.85"/>
+  <!-- brillo interior -->
+  <ellipse cx="1035" cy="205" rx="72" ry="52" fill="#FFFFFF" opacity="0.14"/>
+
+  <!-- Caracteres verticales sobre el sol -->
+  <g fill="#FFF5E9" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif"
+     font-size="34" letter-spacing="6" opacity="0.92">
+    <text x="1085" y="180" text-anchor="middle">日</text>
+    <text x="1085" y="226" text-anchor="middle">本</text>
+    <text x="1085" y="272" text-anchor="middle">の</text>
+    <text x="1085" y="318" text-anchor="middle">味</text>
+  </g>
+
+  <!-- ===== Sakuras ===== -->
+  <g>
+    <use href="#sakura" transform="translate(905,120) rotate(-15) scale(1.05)"/>
+    <use href="#sakura" transform="translate(1315,110) rotate(25) scale(0.7)"/>
+    <use href="#sakura" transform="translate(1265,455) rotate(-40) scale(0.85)"/>
+    <use href="#sakura" transform="translate(835,470) rotate(12) scale(0.6)"/>
+    <use href="#sakura" transform="translate(120,470) rotate(-25) scale(0.75)"/>
+  </g>
+
+  <!-- Pétalos sueltos a la deriva -->
+  <g fill="#F3C9C2" opacity="0.9">
+    <use href="#petalo" transform="translate(770,90) rotate(35) scale(0.8)"/>
+    <use href="#petalo" transform="translate(1350,300) rotate(-50) scale(0.6)"/>
+    <use href="#petalo" transform="translate(700,330) rotate(70) scale(0.55)"/>
+  </g>
+
+  <!-- ===== Filete vertical de acento ===== -->
+  <rect x="70" y="88" width="6" height="380" rx="3" fill="url(#oro)"/>
+
+  <!-- ===== Bloque de texto ===== -->
+  <g font-family="Georgia,'Hiragino Mincho ProN','Yu Mincho',serif">
+
+    <!-- Kicker -->
+    <text x="108" y="132" font-size="20" letter-spacing="7"
+          fill="#B23A2A" font-weight="bold" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+      ITADAKIMASU
+    </text>
+    <text x="108" y="166" font-size="17" letter-spacing="4" fill="#8A7561">
+      日本 · 韓国 — Puerto Malabrigo
+    </text>
+
+    <!-- Titular -->
+    <text x="104" y="278" font-size="104" fill="#2B211B" letter-spacing="4">
+      味を楽しもう
+    </text>
+
+    <!-- Subtítulo -->
+    <text x="108" y="332" font-size="38" fill="#4A3A31" letter-spacing="1">
+      Sabores de Asia en tu puerto
+    </text>
+
+    <!-- Badge de envío -->
+    <g>
+      <rect x="104" y="368" width="470" height="58" rx="29" fill="#D94B38"/>
+      <rect x="104" y="368" width="470" height="58" rx="29" fill="none" stroke="#A93226" stroke-width="1.5"/>
+      <text x="339" y="404" text-anchor="middle" font-size="21" font-weight="bold"
+            fill="#FFF5E9" letter-spacing="2.5"
+            font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+        ENVÍO GRATIS · PUERTO MALABRIGO
+      </text>
+    </g>
+
+    <!-- Sello dorado -->
+    <g transform="translate(660,404)">
+      <circle r="46" fill="none" stroke="url(#oro)" stroke-width="3"/>
+      <circle r="38" fill="none" stroke="url(#oro)" stroke-width="1" opacity="0.6"/>
+      <text y="-2" text-anchor="middle" font-size="25" fill="#B23A2A"
+            font-family="'Hiragino Mincho ProN','Yu Mincho',serif">送料</text>
+      <text y="26" text-anchor="middle" font-size="25" fill="#B23A2A"
+            font-family="'Hiragino Mincho ProN','Yu Mincho',serif">無料</text>
+    </g>
+  </g>
+
+  <!-- ===== Filete inferior ===== -->
+  <rect x="70" y="524" width="1260" height="3" fill="url(#oro)" opacity="0.7"/>
+</svg>
