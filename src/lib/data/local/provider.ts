@@ -62,7 +62,9 @@ function aplicarOrden(productos: Producto[], orden: FiltroProductos["orden"]): P
 function filtrar(db: DBLocal, filtro: FiltroProductos): Producto[] {
   const q = filtro.q?.trim().toLowerCase();
   return db.productos.filter((p) => {
-    if (!filtro.incluirInactivos && !p.activo) return false;
+    if (filtro.estado === "activo" && !p.activo) return false;
+    if (filtro.estado === "inactivo" && p.activo) return false;
+    if (!filtro.estado && !filtro.incluirInactivos && !p.activo) return false;
     if (q) {
       const busqueda = `${p.nombre} ${p.nombreOriginal ?? ""} ${p.descripcion} ${p.etiquetas.join(
         " "

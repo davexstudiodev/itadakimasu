@@ -20,8 +20,21 @@ let servidor!: PGLiteSocketServer;
 let proveedor!: DataProvider;
 
 beforeAll(async () => {
-  // 1) Postgres en memoria con el esquema y el seed reales
+  // 1) Postgres en memoria con los roles que en Neon ya existen
   db = new PGlite();
+  await db.exec(`
+    DO $$
+    BEGIN
+      IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'itadakimasu_runtime') THEN
+        CREATE ROLE itadakimasu_runtime LOGIN NOBYPASSRLS;
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'neondb_owner') THEN
+        CREATE ROLE neondb_owner NOLOGIN;
+      END IF;
+    END $$;
+  `);
+
+  // 2) Migraciones reales (esquema, seed de categorías/marcas y RLS de 006)
   const dir = path.join(process.cwd(), "db", "migrations");
   const archivos = readdirSync(dir)
     .filter((f) => f.toLowerCase().endsWith(".sql"))
@@ -30,11 +43,23 @@ beforeAll(async () => {
     await db.exec(readFileSync(path.join(dir, archivo), "utf8"));
   }
 
-  // 2) Expuesto por TCP para que el pool `pg` se conecte igual que a Neon
+  // 3) Catálogo de prueba: 002_seed.sql deja el catálogo vacío en producción,
+  //    pero los tests asumen el catálogo completo (prod-001…prod-028, cupones…)
+  await db.exec(readFileSync(path.join(process.cwd(), "db", "fixtures", "seed-test.sql"), "utf8"));
+
+  // 4) Los triggers guardia de 006_neon_rls.sql exigen identidad admin
+  //    (app.user_*); los tests ejercitan el CRUD del provider sin sesión web.
+  await db.exec(`
+    DROP TRIGGER IF EXISTS ita_proteger_producto ON public.productos;
+    DROP TRIGGER IF EXISTS ita_proteger_uso_cupon ON public.cupones;
+    DROP TRIGGER IF EXISTS ita_proteger_perfil ON public.perfiles;
+  `);
+
+  // 5) Expuesto por TCP para que el pool `pg` se conecte igual que a Neon
   servidor = new PGLiteSocketServer({ db, port: PUERTO, maxConnections: 10 });
   await servidor.start();
 
-  // 3) El provider lee la URL al crear el pool (lazy) → antes de la 1ª consulta
+  // 6) El provider lee la URL al crear el pool (lazy) → antes de la 1ª consulta
   process.env.NEON_DATABASE_URL = `postgresql://postgres@127.0.0.1:${PUERTO}/postgres`;
   ({ proveedorNeon: proveedor } = await import("./provider"));
 }, 120_000);
@@ -198,6 +223,32 @@ describe("administración de productos", () => {
     expect(listado.total).toBe(1); // sigue visible para el admin
     const publico = await proveedor.listarProductos({ q: "Producto de prueba" });
     expect(publico.total).toBe(0); // pero no para la tienda
+  });
+
+  it("filtra por estado activo / inactivo con prioridad sobre incluirInactivos", async () => {
+    const q = "Producto de prueba";
+
+    const soloInactivos = await proveedor.listarProductosAdmin({ q, estado: "inactivo" });
+    expect(soloInactivos.total).toBe(1); // `creado` está desactivado
+    expect(soloInactivos.items.every((p) => !p.activo)).toBe(true);
+
+    const soloActivos = await proveedor.listarProductosAdmin({ q, estado: "activo" });
+    expect(soloActivos.total).toBe(0);
+
+    // Prioridad: estado="activo" gana aunque incluirInactivos sea true
+    const prioridad = await proveedor.listarProductosAdmin({
+      q,
+      estado: "activo",
+      incluirInactivos: true,
+    });
+    expect(prioridad.total).toBe(0);
+
+    // Reactivamos y comprobamos el otro lado
+    await proveedor.actualizarProducto(creado.id, { activo: true });
+    const reactivado = await proveedor.listarProductosAdmin({ q, estado: "activo" });
+    expect(reactivado.total).toBe(1);
+    expect(reactivado.items.every((p) => p.activo)).toBe(true);
+    expect((await proveedor.listarProductosAdmin({ q, estado: "inactivo" })).total).toBe(0);
   });
 });
 

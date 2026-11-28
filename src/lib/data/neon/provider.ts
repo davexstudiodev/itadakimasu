@@ -246,7 +246,13 @@ function condicionesProductos(filtro: FiltroProductos): { where: string; params:
     return `$${params.length}`;
   };
 
-  if (!filtro.incluirInactivos) partes.push("activo = TRUE");
+  if (filtro.estado === "activo") {
+    partes.push("activo = TRUE");
+  } else if (filtro.estado === "inactivo") {
+    partes.push("activo = FALSE");
+  } else if (!filtro.incluirInactivos) {
+    partes.push("activo = TRUE");
+  }
 
   const q = filtro.q?.trim();
   if (q) {

@@ -38,6 +38,12 @@ export interface FiltroProductos {
   pagina?: number;
   porPagina?: number;
   incluirInactivos?: boolean;
+  /**
+   * Filtro explícito de estado del producto.
+   * Solo lo usa el panel de admin: "activo" | "inactivo".
+   * Tiene prioridad sobre `incluirInactivos`.
+   */
+  estado?: "activo" | "inactivo";
 }
 
 export interface ResultadoPaginado<T> {
